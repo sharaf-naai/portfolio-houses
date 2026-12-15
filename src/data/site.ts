@@ -87,8 +87,6 @@ export const site = {
     lotLabel: (id: number) => `Lot ${id}`,
     plotLabel: "Plot",
     priceLabel: "Price",
-    // The nav's "Location" link points at the stats row.
-    statsId: "location",
     statsLabel: "Thornfield Woods in numbers",
   },
 

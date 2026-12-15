@@ -180,10 +180,9 @@ export default function SiteMap() {
         </div>
 
         <dl
-          id={copy.statsId}
           data-stats
           aria-label={copy.statsLabel}
-          className="mt-14 grid scroll-mt-24 grid-cols-2 gap-x-6 gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10"
+          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10"
         >
           {site.stats.map((stat) => (
             <StatBlock key={stat.label} value={stat.value} unit={stat.unit} label={stat.label} />
