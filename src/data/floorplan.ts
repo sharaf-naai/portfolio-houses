@@ -16,6 +16,8 @@ export const floorplan = {
   model: "The Hawthorn",
   viewBox: "30 30 940 640",
   defaultRoom: "living",
+  /** Rooms cycle on their own until the visitor picks one. Seconds per room. */
+  autoplaySeconds: 3.5,
   rooms: [
     {
       id: "living",

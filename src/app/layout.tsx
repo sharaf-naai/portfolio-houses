@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
+import Panel from "@/components/Panel";
 import SmoothScroll from "@/components/SmoothScroll";
 import { loaderBootScript } from "@/lib/loaderState";
 import { site } from "@/data/site";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Loader />
         <SmoothScroll />
         <Nav />
+        <Panel />
         {children}
       </body>
     </html>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { revealLines } from "@/lib/reveal";
 import { scrollToId } from "@/lib/useLenis";
+import { openPanel } from "@/lib/panel";
 import { homes, type Home } from "@/data/homes";
 import { availableByModel } from "@/data/lots";
 import { formatPrice, site } from "@/data/site";
@@ -237,7 +238,13 @@ export default function Homes() {
                 <span data-count="price">{display("price", home.price)}</span>
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <LinkButton href={copy.cta.href} onClick={smooth(copy.cta.href)}>
+                <LinkButton
+                  href={copy.cta.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPanel("visit", { model: home.id });
+                  }}
+                >
                   {copy.cta.label}
                 </LinkButton>
                 <a

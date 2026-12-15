@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { getLenis, scrollToId } from "@/lib/useLenis";
 import { onLoaderDone } from "@/lib/loaderState";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
+import { openPanel, panelForHref } from "@/lib/panel";
 import { site } from "@/data/site";
 import Logo from "@/components/ui/Logo";
 import { LinkButton } from "@/components/ui/Button";
@@ -71,15 +73,11 @@ export default function Nav() {
   // Open / close side effects: animation, scroll lock, inert page, Escape, focus.
   useEffect(() => {
     openRef.current = open;
-    const main = document.getElementById("main");
-    const lenis = getLenis();
 
     if (open) {
       barTween.current?.reverse();
       menuTl.current?.timeScale(1).play();
-      lenis?.stop();
-      document.documentElement.style.overflow = "hidden";
-      if (main) main.inert = true;
+      lockScroll();
       // Wait a frame: the menu only becomes visible (focusable) on the timeline's first tick.
       requestAnimationFrame(() =>
         requestAnimationFrame(() => root.current?.querySelector<HTMLElement>("[data-menu] a")?.focus()),
@@ -87,9 +85,7 @@ export default function Nav() {
     } else if (wasOpen.current) {
       // Only undo what opening did (never unlock scrolling while the loader runs).
       menuTl.current?.timeScale(1.6).reverse();
-      lenis?.start();
-      document.documentElement.style.overflow = "";
-      if (main) main.inert = false;
+      unlockScroll();
       if (root.current?.querySelector("[data-menu]")?.contains(document.activeElement)) {
         menuButton.current?.focus();
       }
@@ -115,6 +111,11 @@ export default function Nav() {
     if (!href.startsWith("#")) return;
     e.preventDefault();
     setOpen(false);
+    const panel = panelForHref(href);
+    if (panel) {
+      openPanel(panel);
+      return;
+    }
     getLenis()?.start();
     scrollToId(href.slice(1));
   };

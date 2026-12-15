@@ -114,6 +114,12 @@ h3 {
   }
 }
 
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Horizontal scroll rows (mobile tabs, pills) without a visible scrollbar. */
 .no-scrollbar {
   scrollbar-width: none;

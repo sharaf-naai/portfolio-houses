@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { revealLines } from "@/lib/reveal";
@@ -17,6 +17,46 @@ export default function FloorPlan() {
   const [active, setActive] = useState(floorplan.defaultRoom);
   const room = rooms.find((r) => r.id === active) ?? rooms[0];
   const shown = useRef(active);
+  const pillRow = useRef<HTMLDivElement>(null);
+
+  // Autoplay: cycle through the rooms while the section is on screen, until the
+  // visitor hovers, clicks or focuses anything in the plan or the pills.
+  const [auto, setAuto] = useState(true);
+  const [inView, setInView] = useState(false);
+  const playing = auto && inView;
+  const choose = (id: string) => {
+    setAuto(false);
+    setActive(id);
+  };
+
+  useEffect(() => {
+    if (!auto || prefersReducedMotion() || !root.current) return;
+    // "In view" = the section crosses the middle band of the screen (works for any section height).
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "-35% 0px -35% 0px",
+    });
+    io.observe(root.current);
+    return () => io.disconnect();
+  }, [auto]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      setActive((current) => {
+        const i = rooms.findIndex((r) => r.id === current);
+        return rooms[(i + 1) % rooms.length].id;
+      });
+    }, floorplan.autoplaySeconds * 1000);
+    return () => window.clearTimeout(timer);
+  }, [playing, active]);
+
+  // Mobile: keep the active pill visible in the scrolling row (sideways only, never the page).
+  useEffect(() => {
+    const row = pillRow.current;
+    const pill = row?.querySelector<HTMLElement>(`[data-pill-id="${active}"]`);
+    if (!row || !pill || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: pill.offsetLeft - row.clientWidth / 2 + pill.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
   const topZ = useRef(1);
 
   // ---------- Entrance ----------
@@ -115,18 +155,20 @@ export default function FloorPlan() {
           <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
             {/* Plan + room pills */}
             {/* min-w-0: lets the pill row scroll instead of widening the grid on mobile. */}
-            <div className="min-w-0 lg:col-span-7">
+            {/* Any keyboard focus in the plan or pills counts as choosing: autoplay stops. */}
+            <div className="min-w-0 lg:col-span-7" onFocusCapture={() => setAuto(false)}>
               <div data-plan>
                 <FloorPlanDrawing
                   rooms={rooms}
                   active={active}
-                  onSelect={setActive}
+                  onSelect={choose}
                   label={copy.planLabel}
                   viewBox={floorplan.viewBox}
                 />
               </div>
 
               <div
+                ref={pillRow}
                 role="group"
                 aria-label={copy.roomsLabel}
                 className="no-scrollbar -mx-(--gutter) mt-8 flex scroll-px-(--gutter) gap-2 overflow-x-auto px-(--gutter) lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
@@ -137,20 +179,30 @@ export default function FloorPlan() {
                     <button
                       key={r.id}
                       data-pill
+                      data-pill-id={r.id}
                       type="button"
                       aria-pressed={on}
                       onClick={(e) => {
-                        setActive(r.id);
+                        choose(r.id);
                         // Mobile: the row scrolls, so bring a half-hidden pill into view.
                         e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
                       }}
-                      onMouseEnter={() => setActive(r.id)}
-                      className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium whitespace-nowrap ${
+                      onMouseEnter={() => choose(r.id)}
+                      className={`relative h-10 shrink-0 overflow-hidden rounded-full px-4 text-sm font-medium whitespace-nowrap ${
                         on ? "bg-fern text-ink" : "border border-bg/15 text-bg/80 hover:border-bg/35"
                       }`}
                     >
                       {r.name}
                       <span className={`ml-1.5 font-normal ${on ? "text-ink/60" : "text-bg/45"}`}>{r.area} m²</span>
+                      {/* Autoplay timer: a thin line that fills until the next room. */}
+                      {on && playing && (
+                        <span
+                          key={active}
+                          aria-hidden="true"
+                          className="absolute inset-x-4 bottom-1.5 h-px origin-left animate-[grow-x_linear_forwards] bg-ink/40"
+                          style={{ animationDuration: `${floorplan.autoplaySeconds}s` }}
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -179,7 +231,8 @@ export default function FloorPlan() {
               </div>
               <p
                 data-room-label
-                aria-live="polite"
+                // Quiet while autoplaying, so screen readers aren't interrupted every few seconds.
+                aria-live={playing ? "off" : "polite"}
                 className="absolute bottom-4 left-4 z-10 rounded-full bg-surface px-4 py-2 text-sm font-medium text-ink"
               >
                 {room.name}

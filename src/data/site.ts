@@ -14,7 +14,7 @@ export const site = {
       { label: "Location", href: "#location" },
     ],
     contact: { label: "Contact", href: "#contact" },
-    cta: { label: "Book a visit", href: "#contact" },
+    cta: { label: "Book a visit", href: "#visit" },
     home: { label: "Thornfield Woods, back to top", href: "#top" },
     menu: { open: "Menu", close: "Close", label: "Main" },
   },
@@ -70,7 +70,7 @@ export const site = {
     ],
     priceLabel: "Price",
     available: (count: number) => `${count} still available`,
-    cta: { label: "Book a visit", href: "#contact" },
+    cta: { label: "Book a visit", href: "#visit" },
     floorPlan: { label: "Floor plan", href: "#floor-plan" },
   },
 
@@ -90,6 +90,46 @@ export const site = {
     // The nav's "Location" link points at the stats row.
     statsId: "location",
     statsLabel: "Thornfield Woods in numbers",
+  },
+
+  // Slide-in panel opened by "Book a visit" and "Contact". Front-end only: nothing is sent.
+  panel: {
+    close: "Close",
+    visit: {
+      title: "Book a visit",
+      intro: "Walk the lane, see the plots and step inside The Hawthorn show home. A visit takes about an hour.",
+      fields: {
+        name: "Full name",
+        email: "Email",
+        phone: "Phone (optional)",
+        model: "Home you're interested in",
+        modelAny: "Not sure yet",
+        day: "Preferred day",
+        time: "Time of day",
+      },
+      times: ["Morning", "Afternoon"],
+      daysAhead: 6,
+      closedDays: [1], // the pavilion is closed on Mondays (0 = Sunday)
+      submit: "Request a visit",
+      success: {
+        title: "See you in the *woods*.",
+        body: (name: string, day: string, time: string) =>
+          `Thanks, ${name}. We'll be in touch within a day to confirm your visit on ${day}, in the ${time.toLowerCase()}.`,
+        close: "Back to the site",
+      },
+    },
+    contact: {
+      title: "Get in touch",
+      intro: "Our sales team works from the pavilion by the lake and is happy to talk plots, plans and prices.",
+      // Placeholder details: replace with the real ones.
+      channels: [
+        { label: "Phone", value: "+44 20 7946 0958", href: "tel:+442079460958" },
+        { label: "Email", value: "hello@thornfieldwoods.example", href: "mailto:hello@thornfieldwoods.example" },
+      ],
+      address: { label: "Sales pavilion", lines: ["Thornfield Lane", "By the lake, at the end of the lane"] },
+      hours: { label: "Opening hours", value: "Tuesday to Sunday, 10:00 to 17:00" },
+      cta: "Book a visit",
+    },
   },
 
   stats: [
