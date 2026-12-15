@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --ink: #18201a;
+  --ink-soft: #5e665f;
+  --line: #e2e3dc;
+  --pine: #1e3326;
+  --pine-deep: #121c15;
+  --moss: #7a9a5b;
+  --moss-text: #759457; /* moss, 4% darker: passes 3:1 for large text on --bg */
+  --fern: #c5e46a;
+  --lake: #bfd9de;
+
+  --shadow-float: 0 20px 60px rgba(24, 32, 26, 0.08);
+  --section-y: clamp(80px, 12vh, 160px);
+  --gutter: clamp(20px, 4vw, 64px);
+  --frame: clamp(10px, 1.2vw, 18px); /* margin around the hero photo */
+  --nav-h: 60px; /* height of the floating nav bar */
+  --card-inset: clamp(16px, 1.8vw, 28px); /* hero card distance from the photo edge */
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-pine: var(--pine);
+  --color-pine-deep: var(--pine-deep);
+  --color-moss: var(--moss);
+  --color-fern: var(--fern);
+  --color-lake: var(--lake);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter-tight);
+  --font-serif: var(--font-instrument-serif);
+
+  --radius-card: 24px;
+  --radius-tag: 8px;
+
+  --text-display: clamp(44px, 5vw + 12px, 72px);
+  --text-h2: clamp(34px, 3vw + 10px, 48px);
+  --text-h3: clamp(22px, 1vw + 14px, 28px);
+  --text-small: 13px;
+
+  --shadow-float: var(--shadow-float);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+/* The one highlighted word per headline. */
+.accent {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--moss-text);
+  letter-spacing: 0;
+  white-space: nowrap; /* keep a two-word accent ("The Hawthorn") together */
+}
+
+:focus-visible {
+  outline: 2px solid var(--fern);
+  outline-offset: 3px;
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Floor plan rooms: SVG paths get a fern stroke instead of an outline when focused. */
+.room-hit:focus-visible {
+  outline: none;
+  stroke: var(--fern);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Site map lots: a dark stroke instead of an outline when focused. */
+.lot-hit:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Horizontal scroll rows (mobile tabs, pills) without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Loader ---------- */
+/* Hidden before first paint on repeat visits (see the inline script in layout.tsx). */
+html[data-loader-seen] .loader {
+  display: none;
+}
+
+/* Intro elements stay hidden until JS takes over (no flash before hydration). */
+html[data-intro] [data-intro-hide] {
+  opacity: 0;
+}
+
+/* While the loader is up, the page is locked at the top. */
+html[data-loading] {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
