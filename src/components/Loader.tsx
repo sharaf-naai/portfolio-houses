@@ -118,7 +118,7 @@ export default function Loader() {
       >
         {Array.from({ length: TILES }, (_, i) => (
           <span key={i} className="relative size-3.5 overflow-hidden rounded-[4px] bg-line">
-            <span data-fill className="absolute inset-0 rounded-[4px] bg-fern opacity-0" />
+            <span data-fill className="absolute inset-0 rounded-[4px] bg-accent opacity-0" />
           </span>
         ))}
       </div>

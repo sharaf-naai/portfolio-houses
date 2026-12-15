@@ -195,7 +195,7 @@ export default function Location() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`size-2.5 shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-fern ring-4 ring-fern/30" : "bg-line group-hover:bg-ink/25"}`}
+                      className={`size-2.5 shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-accent ring-4 ring-accent/30" : "bg-line group-hover:bg-ink/25"}`}
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{p.name}</span>

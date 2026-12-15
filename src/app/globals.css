@@ -5,16 +5,17 @@
   --bg: #f5f4ef;
   --surface: #ffffff;
   --ink: #18201a;
-  --ink-soft: #5e665f;
-  --line: #e2e3dc;
-  --pine: #1e3326;
-  --pine-deep: #121c15;
-  --moss: #7a9a5b;
-  --moss-text: #759457; /* moss, 4% darker: passes 3:1 for large text on --bg */
-  --fern: #c5e46a;
+  --ink-soft: #645d56;
+  --line: #e6e2da;
+  /* Palette: smoked oak & clay. Change these to re-colour the whole site. */
+  --dark: #2e2621; /* dark sections (floor plan), logo mark */
+  --dark-deep: #1e1915; /* darkest surfaces inside dark sections */
+  --moss: #7a9a5b; /* trees on the maps */
+  --accent: #e3a27a; /* the one bright colour: buttons, active states, available lots, loader */
+  --accent-text: #a8653f; /* accent as text / focus ring on light backgrounds (4.1:1 on --bg) */
   --lake: #bfd9de;
 
-  --shadow-float: 0 20px 60px rgba(24, 32, 26, 0.08);
+  --shadow-float: 0 20px 60px rgba(46, 38, 33, 0.09);
   --section-y: clamp(80px, 12vh, 160px);
   --gutter: clamp(20px, 4vw, 64px);
   --frame: clamp(10px, 1.2vw, 18px); /* margin around the hero photo */
@@ -29,10 +30,11 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
-  --color-pine: var(--pine);
-  --color-pine-deep: var(--pine-deep);
+  --color-dark: var(--dark);
+  --color-dark-deep: var(--dark-deep);
   --color-moss: var(--moss);
-  --color-fern: var(--fern);
+  --color-accent-text: var(--accent-text);
+  --color-accent: var(--accent);
   --color-lake: var(--lake);
 
   --font-sans: var(--font-inter);
@@ -76,14 +78,22 @@ h3 {
   font-family: var(--font-instrument-serif), Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  color: var(--moss-text);
+  color: var(--accent-text);
   letter-spacing: 0;
   white-space: nowrap; /* keep a two-word accent ("The Hawthorn") together */
 }
 
 :focus-visible {
-  outline: 2px solid var(--fern);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
+}
+
+/* Inside dark sections the bright accent reads better than the darker text tone. */
+.on-dark .accent {
+  color: var(--accent);
+}
+.on-dark :focus-visible {
+  outline-color: var(--accent);
 }
 
 .container-site {
@@ -93,10 +103,10 @@ h3 {
   padding-inline: var(--gutter);
 }
 
-/* Floor plan rooms: SVG paths get a fern stroke instead of an outline when focused. */
+/* Floor plan rooms: SVG paths get an accent stroke instead of an outline when focused. */
 .room-hit:focus-visible {
   outline: none;
-  stroke: var(--fern);
+  stroke: var(--accent);
   stroke-width: 3px;
   vector-effect: non-scaling-stroke;
 }

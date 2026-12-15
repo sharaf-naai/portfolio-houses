@@ -68,7 +68,7 @@ export default function FloorPlanDrawing({ rooms, active, onSelect, label, viewB
           key={room.id}
           d={room.shape}
           aria-hidden="true"
-          className={`fill-fern transition-opacity duration-500 ${room.id === active ? "opacity-85" : "opacity-0"}`}
+          className={`fill-accent transition-opacity duration-500 ${room.id === active ? "opacity-85" : "opacity-0"}`}
         />
       ))}
 

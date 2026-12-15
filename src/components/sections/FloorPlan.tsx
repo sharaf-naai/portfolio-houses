@@ -146,7 +146,7 @@ export default function FloorPlan() {
 
   return (
     <section ref={root} id="floor-plan" aria-labelledby="floor-plan-title" className="px-(--frame)">
-      <div data-shell className="rounded-card bg-pine py-(--section-y) text-bg">
+      <div data-shell className="on-dark rounded-card bg-dark py-(--section-y) text-bg">
         <div className="container-site">
           <h2 id="floor-plan-title" data-headline className="text-h2">
             <Accent text={copy.headline} />
@@ -189,7 +189,7 @@ export default function FloorPlan() {
                       }}
                       onMouseEnter={() => choose(r.id)}
                       className={`relative h-10 shrink-0 overflow-hidden rounded-full px-4 text-sm font-medium whitespace-nowrap ${
-                        on ? "bg-fern text-ink" : "border border-bg/15 text-bg/80 hover:border-bg/35"
+                        on ? "bg-accent text-ink" : "border border-bg/15 text-bg/80 hover:border-bg/35"
                       }`}
                     >
                       {r.name}
@@ -212,7 +212,7 @@ export default function FloorPlan() {
             {/* Photo of the selected room */}
             <div
               data-photo-frame
-              className="relative aspect-[4/3] overflow-hidden rounded-card bg-pine-deep lg:col-span-5 lg:aspect-auto lg:min-h-[520px]"
+              className="relative aspect-[4/3] overflow-hidden rounded-card bg-dark-deep lg:col-span-5 lg:aspect-auto lg:min-h-[520px]"
             >
               {/* isolate: the photos' growing z-index stays inside this box, under the label. */}
               <div data-photo-zoom className="absolute inset-0 isolate">

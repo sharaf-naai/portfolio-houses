@@ -17,7 +17,7 @@ const describe = (lot: Lot) =>
   `${copy.lotLabel(lot.id)}, ${modelName(lot)}, ${lot.plotSize} m², ${copy.status[lot.status]}, ${formatPrice(lotPrice(lot))}`;
 
 const SWATCH: Record<Lot["status"], string> = {
-  available: "bg-fern",
+  available: "bg-accent",
   reserved: "bg-line",
   sold: "bg-ink/15",
 };

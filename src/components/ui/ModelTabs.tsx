@@ -12,7 +12,7 @@ type ModelTabsProps = {
   className?: string;
 };
 
-/** Pill tabs (active = fern) with arrow-key / Home / End navigation. */
+/** Pill tabs (active = accent) with arrow-key / Home / End navigation. */
 export default function ModelTabs({ label, items, active, onChange, panelId, className = "" }: ModelTabsProps) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -57,7 +57,7 @@ export default function ModelTabs({ label, items, active, onChange, panelId, cla
               e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
             }}
             className={`h-11 shrink-0 rounded-full px-5 text-[15px] font-medium whitespace-nowrap ${
-              selected ? "bg-fern text-ink" : "border border-line text-ink-soft hover:text-ink"
+              selected ? "bg-accent text-ink" : "border border-line text-ink-soft hover:text-ink"
             }`}
           >
             {item.name}

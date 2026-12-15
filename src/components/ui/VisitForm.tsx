@@ -43,7 +43,7 @@ function PillRadio({ name, value, defaultChecked, children }: { name: string; va
   return (
     <label className="relative cursor-pointer">
       <input type="radio" name={name} value={value} defaultChecked={defaultChecked} required className="peer sr-only" />
-      <span className="flex h-full flex-col items-center justify-center rounded-[14px] border border-line px-2 py-2.5 text-center text-sm leading-tight text-ink-soft peer-checked:border-fern peer-checked:bg-fern peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fern">
+      <span className="flex h-full flex-col items-center justify-center rounded-[14px] border border-line px-2 py-2.5 text-center text-sm leading-tight text-ink-soft peer-checked:border-accent peer-checked:bg-accent peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-text">
         {children}
       </span>
     </label>
@@ -75,7 +75,7 @@ export default function VisitForm({ model, onClose }: VisitFormProps) {
   if (sent) {
     return (
       <div data-drawer-item aria-live="polite" className="flex flex-1 flex-col">
-        <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-fern">
+        <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-accent">
           <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

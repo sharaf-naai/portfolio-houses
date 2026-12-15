@@ -13,7 +13,7 @@ type SiteMapDrawingProps = {
 };
 
 const LOT_FILL: Record<Lot["status"], string> = {
-  available: "fill-fern",
+  available: "fill-accent",
   reserved: "fill-line",
   sold: "fill-ink/15",
 };

@@ -18,7 +18,7 @@ export default function LocationMap({ active }: LocationMapProps) {
       <path data-loc-line d={map.rail} fill="none" className="stroke-ink-soft/35" strokeWidth={1.5} strokeDasharray="2 6" strokeLinecap="round" />
       <g fill="none" strokeLinecap="round">
         <path data-loc-road d={map.motorway} className="stroke-line" strokeWidth={14} />
-        <path data-loc-road d={map.motorway} className={airportOn ? "stroke-fern" : "stroke-surface"} strokeWidth={10} style={{ transition: "stroke 0.4s" }} />
+        <path data-loc-road d={map.motorway} className={airportOn ? "stroke-accent" : "stroke-surface"} strokeWidth={10} style={{ transition: "stroke 0.4s" }} />
       </g>
 
       {/* Lake */}
@@ -61,7 +61,7 @@ export default function LocationMap({ active }: LocationMapProps) {
           <g key={p.id} transform={`translate(${p.pin.x} ${p.pin.y})`}>
             <g data-loc-pin>
               <g className={`origin-center transition-transform duration-500 ease-(--ease-out) [transform-box:fill-box] ${on ? "scale-150" : ""}`}>
-                <circle r={9} className={on ? "fill-fern stroke-ink" : "fill-surface stroke-ink/60"} strokeWidth={1.5} />
+                <circle r={9} className={on ? "fill-accent stroke-ink" : "fill-surface stroke-ink/60"} strokeWidth={1.5} />
                 <circle r={3} className={on ? "fill-ink" : "fill-ink/60"} />
               </g>
             </g>
@@ -72,9 +72,9 @@ export default function LocationMap({ active }: LocationMapProps) {
       {/* Thornfield Woods */}
       <g transform={`translate(${home.x} ${home.y})`}>
         <g data-loc-home>
-          <circle r={22} className="fill-fern/45" />
-          <circle r={13} className="fill-pine stroke-surface" strokeWidth={3} />
-          <path d="M0 -6 L5 3 H-5 Z" className="fill-fern" />
+          <circle r={22} className="fill-accent/45" />
+          <circle r={13} className="fill-dark stroke-surface" strokeWidth={3} />
+          <path d="M0 -6 L5 3 H-5 Z" className="fill-accent" />
         </g>
       </g>
     </svg>
