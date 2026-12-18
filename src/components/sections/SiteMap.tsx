@@ -188,6 +188,12 @@ export default function SiteMap() {
             <StatBlock key={stat.label} value={stat.value} unit={stat.unit} label={stat.label} />
           ))}
         </dl>
+        <a
+          className="mt-6 inline-flex min-h-11 items-center text-sm text-ink-soft underline underline-offset-4 hover:text-ink"
+          href="https://www.sharafnaai.dev/projects/thornfield-woods"
+        >
+          {copy.caseStudy}
+        </a>
       </div>
     </section>
   );

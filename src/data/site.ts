@@ -81,6 +81,7 @@ export const site = {
   },
 
   siteMap: {
+    caseStudy: "How Sharaf Naai built the interactive site plan",
     headline: "Find your *plot*",
     mapLabel: "Site map of Thornfield Woods: 36 lots along a lane through the pines, with a lake to the east.",
     status: { available: "Available", reserved: "Reserved", sold: "Sold" },
